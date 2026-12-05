@@ -1,8 +1,10 @@
 {
+  "id": "./index.html",
   "name": "Cobranzas Pro - Control de Préstamos y Deudas",
   "short_name": "Cobranzas",
   "description": "Aplicativo móvil para registrar préstamos, deudores, cuotas, intereses y montos finales por deuda y por persona o entidad.",
   "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#0f172a",
@@ -10,16 +12,22 @@
   "lang": "es",
   "icons": [
     {
-      "src": "./icons/icon-192.png",
+      "src": "./icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     },
     {
-      "src": "./icons/icon-512.png",
+      "src": "./icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }
