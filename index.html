@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#059669" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Cobranzas" />
+  <title>Cobranzas Pro · Registro de Préstamos y Deudas</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="app-header">
+      <div class="header-left">
+        <div class="brand-badge" aria-hidden="true">S/</div>
+        <div>
+          <h1 id="headerTitle">Cobranzas Pro</h1>
+          <p id="headerSubtitle" class="header-sub">Control de préstamos y cuotas</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="btnInstallPwa" class="icon-btn hidden" title="Instalar en celular" aria-label="Instalar aplicación">
+          <span>📲</span>
+        </button>
+        <button id="btnOpenSettings" class="icon-btn" title="Ajustes y Respaldo" aria-label="Ajustes y Respaldo">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Scrollable Content -->
+    <main class="app-main">
+      <!-- TAB: INICIO -->
+      <section id="view-home" class="tab-view active">
+        <div class="hero-card">
+          <div class="hero-top">
+            <span class="hero-label">Saldo Total por Cobrar</span>
+            <span id="heroActiveBadge" class="pill pill-light">0 activas</span>
+          </div>
+          <div id="heroTotalPending" class="hero-amount">S/ 0.00</div>
+          <div class="hero-grid">
+            <div>
+              <span class="mini-label">Capital prestado</span>
+              <strong id="heroCapital">S/ 0.00</strong>
+            </div>
+            <div>
+              <span class="mini-label">Interés total</span>
+              <strong id="heroInterest">S/ 0.00</strong>
+            </div>
+            <div>
+              <span class="mini-label">Monto final total</span>
+              <strong id="heroFinalTotal">S/ 0.00</strong>
+            </div>
+            <div>
+              <span class="mini-label">Ya cobrado</span>
+              <strong id="heroPaidTotal">S/ 0.00</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="quick-actions">
+          <button id="btnQuickNewDebt" class="action-tile primary">
+            <span class="tile-icon">+</span>
+            <span>Nuevo Préstamo</span>
+          </button>
+          <button id="btnQuickNewDebtor" class="action-tile">
+            <span class="tile-icon">👤</span>
+            <span>Registrar Persona</span>
+          </button>
+          <button id="btnQuickCalc" class="action-tile">
+            <span class="tile-icon">%</span>
+            <span>Simulador</span>
+          </button>
+        </div>
+
+        <div class="search-bar">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input id="homeSearchInput" type="search" placeholder="Buscar por nombre, DNI/RUC o teléfono..." />
+        </div>
+
+        <div class="section-head">
+          <h2>Próximos cobros y alertas</h2>
+          <button class="text-btn" data-nav="debts">Ver todas</button>
+        </div>
+        <div id="homeAlertsList" class="card-list"></div>
+
+        <div class="section-head">
+          <h2>Resumen por Persona / Entidad</h2>
+          <button class="text-btn" data-nav="debtors">Directorio</button>
+        </div>
+        <div id="homeDebtorsSummary" class="card-list"></div>
+      </section>
+
+      <!-- TAB: DEUDAS -->
+      <section id="view-debts" class="tab-view">
+        <div class="search-bar">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input id="debtsSearchInput" type="search" placeholder="Buscar préstamo por persona o DNI..." />
+        </div>
+
+        <div class="filter-chips" id="debtsFilterChips">
+          <button class="chip active" data-filter="all">Todas</button>
+          <button class="chip" data-filter="activo">Activas</button>
+          <button class="chip" data-filter="vencido">Vencidas</button>
+          <button class="chip" data-filter="pagado">Pagadas</button>
+        </div>
+
+        <div id="debtsList" class="card-list"></div>
+      </section>
+
+      <!-- TAB: PERSONAS / ENTIDADES -->
+      <section id="view-debtors" class="tab-view">
+        <div class="search-bar">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input id="debtorsSearchInput" type="search" placeholder="Buscar persona o entidad por nombre o DNI..." />
+        </div>
+
+        <div class="filter-chips" id="debtorsFilterChips">
+          <button class="chip active" data-type="all">Todos</button>
+          <button class="chip" data-type="persona">Personas</button>
+          <button class="chip" data-type="entidad">Entidades</button>
+        </div>
+
+        <div id="debtorsList" class="card-list"></div>
+      </section>
+
+      <!-- TAB: CALCULADORA -->
+      <section id="view-calc" class="tab-view">
+        <div class="panel-card">
+          <h2>Simulador Integrado de Deuda</h2>
+          <p class="muted">Calcula al instante cuánto sería el monto final y cada cuota según el porcentaje aplicado.</p>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="simPrincipal">Monto del préstamo</label>
+              <input id="simPrincipal" type="number" inputmode="decimal" min="0" step="0.01" value="1000" />
+            </div>
+            <div class="field">
+              <label for="simRate">Porcentaje (%)</label>
+              <input id="simRate" type="number" inputmode="decimal" min="0" step="0.1" value="20" />
+            </div>
+            <div class="field">
+              <label for="simMode">Aplicación del %</label>
+              <select id="simMode">
+                <option value="total">Sobre el total del préstamo</option>
+                <option value="mensual">Mensual (según plazo)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="simInstallments">Número de cuotas</label>
+              <input id="simInstallments" type="number" inputmode="numeric" min="1" max="360" value="4" />
+            </div>
+            <div class="field">
+              <label for="simFrequency">Frecuencia de cuotas</label>
+              <select id="simFrequency">
+                <option value="diario">Diario</option>
+                <option value="semanal">Semanal</option>
+                <option value="quincenal">Quincenal</option>
+                <option value="mensual" selected>Mensual</option>
+                <option value="unico">Pago único</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="simStartDate">Fecha de inicio</label>
+              <input id="simStartDate" type="date" />
+            </div>
+          </div>
+
+          <div class="calc-result-box" id="simResultBox">
+            <div class="calc-row">
+              <span>Capital prestado</span>
+              <strong id="simOutPrincipal">S/ 1,000.00</strong>
+            </div>
+            <div class="calc-row">
+              <span>Interés aplicado (<span id="simOutRate">20</span>%)</span>
+              <strong id="simOutInterest" class="text-emerald">+ S/ 200.00</strong>
+            </div>
+            <div class="calc-row total">
+              <span>Monto final de la deuda</span>
+              <strong id="simOutFinal">S/ 1,200.00</strong>
+            </div>
+            <div class="calc-row">
+              <span>Valor por cuota (<span id="simOutCount">4</span> cuotas)</span>
+              <strong id="simOutInstallment">S/ 300.00</strong>
+            </div>
+            <div class="calc-row">
+              <span>Fecha estimada de fin</span>
+              <strong id="simOutEndDate">-</strong>
+            </div>
+          </div>
+
+          <button id="btnSimToDebt" class="btn-primary full-width">
+            Registrar préstamo con estos datos
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Floating Action Button -->
+    <button id="fabNewDebt" class="fab" aria-label="Registrar nueva deuda" title="Nueva deuda">
+      <span>+</span>
+    </button>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav" aria-label="Navegación principal">
+      <button class="nav-item active" data-tab="home">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+          <polyline points="9 22 9 12 15 12 15 22"></polyline>
+        </svg>
+        <span>Inicio</span>
+      </button>
+      <button class="nav-item" data-tab="debts">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+          <line x1="2" y1="10" x2="22" y2="10"></line>
+        </svg>
+        <span>Deudas</span>
+      </button>
+      <button class="nav-item" data-tab="debtors">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+          <circle cx="9" cy="7" r="4"></circle>
+          <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+          <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+        </svg>
+        <span>Personas</span>
+      </button>
+      <button class="nav-item" data-tab="calc">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="4" y="2" width="16" height="20" rx="2"></rect>
+          <line x1="8" y1="6" x2="16" y2="6"></line>
+          <line x1="8" y1="10" x2="10" y2="10"></line>
+          <line x1="14" y1="10" x2="16" y2="10"></line>
+          <line x1="8" y1="14" x2="10" y2="14"></line>
+          <line x1="14" y1="14" x2="16" y2="14"></line>
+          <line x1="8" y1="18" x2="16" y2="18"></line>
+        </svg>
+        <span>Calcular</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- MODAL: REGISTRAR / EDITAR PRÉSTAMO -->
+  <div id="modalDebtForm" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3 id="debtFormTitle">Registrar Nuevo Préstamo</h3>
+        <button class="close-btn" data-close="modalDebtForm" aria-label="Cerrar">&times;</button>
+      </div>
+      <form id="debtForm" class="modal-body">
+        <input type="hidden" id="debtId" />
+
+        <div class="form-section-title">1. Datos de la Persona o Entidad</div>
+        <div class="field">
+          <label for="debtorSelect">Seleccionar existente o crear nuevo</label>
+          <select id="debtorSelect">
+            <option value="__new__">+ Registrar nueva persona o entidad</option>
+          </select>
+        </div>
+
+        <div id="inlineDebtorFields" class="inline-box">
+          <div class="form-grid">
+            <div class="field">
+              <label for="debtorType">Tipo</label>
+              <select id="debtorType">
+                <option value="persona">Persona</option>
+                <option value="entidad">Entidad / Empresa</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="debtorDni">DNI / RUC *</label>
+              <input id="debtorDni" type="text" inputmode="numeric" placeholder="Ej. 71234567" required />
+            </div>
+          </div>
+          <div class="field">
+            <label for="debtorName">Nombres y Apellidos / Razón Social *</label>
+            <input id="debtorName" type="text" placeholder="Ej. Juan Pérez García" required />
+          </div>
+          <div class="form-grid">
+            <div class="field">
+              <label for="debtorPhone">Número de teléfono / WhatsApp *</label>
+              <input id="debtorPhone" type="tel" inputmode="tel" placeholder="Ej. 987654321" required />
+            </div>
+            <div class="field">
+              <label for="debtorAddress">Dirección *</label>
+              <input id="debtorAddress" type="text" placeholder="Av. / Jr. / Calle..." required />
+            </div>
+          </div>
+          <div class="field">
+            <label for="debtorAttachment">Adjuntar foto de DNI / documento (opcional)</label>
+            <input id="debtorAttachment" type="file" accept="image/*,.pdf" />
+            <div id="debtorAttachmentPreview" class="attachment-preview hidden"></div>
+          </div>
+        </div>
+
+        <div class="form-section-title">2. Condiciones del Préstamo y Cuotas</div>
+        <div class="form-grid">
+          <div class="field">
+            <label for="debtPrincipal">Monto de la deuda *</label>
+            <input id="debtPrincipal" type="number" inputmode="decimal" min="0.01" step="0.01" placeholder="0.00" required />
+          </div>
+          <div class="field">
+            <label for="debtRate">Porcentaje aplicado (%) *</label>
+            <input id="debtRate" type="number" inputmode="decimal" min="0" step="0.1" value="20" required />
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="debtInterestMode">Cálculo del porcentaje</label>
+            <select id="debtInterestMode">
+              <option value="total">Directo sobre el monto</option>
+              <option value="mensual">Mensual (según duración)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="debtFrequency">Frecuencia de pago</label>
+            <select id="debtFrequency">
+              <option value="diario">Diario</option>
+              <option value="semanal">Semanal</option>
+              <option value="quincenal">Quincenal</option>
+              <option value="mensual" selected>Mensual</option>
+              <option value="unico">Pago único</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-grid three-cols">
+          <div class="field">
+            <label for="debtInstallments">Cuotas *</label>
+            <input id="debtInstallments" type="number" inputmode="numeric" min="1" max="360" value="4" required />
+          </div>
+          <div class="field">
+            <label for="debtStartDate">Fecha inicio *</label>
+            <input id="debtStartDate" type="date" required />
+          </div>
+          <div class="field">
+            <label for="debtEndDate">Fecha fin *</label>
+            <input id="debtEndDate" type="date" required />
+          </div>
+        </div>
+
+        <!-- Live Calculation Banner -->
+        <div class="live-calc-banner">
+          <div class="live-calc-item">
+            <span>Interés (<b id="liveRateLabel">20%</b>)</span>
+            <strong id="liveInterest">S/ 0.00</strong>
+          </div>
+          <div class="live-calc-item highlight">
+            <span>Monto Final</span>
+            <strong id="liveFinal">S/ 0.00</strong>
+          </div>
+          <div class="live-calc-item">
+            <span>Cada Cuota</span>
+            <strong id="liveInstallment">S/ 0.00</strong>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="debtNotes">Notas / Garantía (opcional)</label>
+          <textarea id="debtNotes" rows="2" placeholder="Observaciones del préstamo o garantía..."></textarea>
+        </div>
+
+        <div class="field">
+          <label for="debtAttachment">Adjuntar comprobante / pagaré (opcional)</label>
+          <input id="debtAttachment" type="file" accept="image/*,.pdf" />
+          <div id="debtAttachmentPreview" class="attachment-preview hidden"></div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary" data-close="modalDebtForm">Cancelar</button>
+          <button type="submit" class="btn-primary">Guardar Préstamo</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: REGISTRAR / EDITAR PERSONA O ENTIDAD -->
+  <div id="modalDebtorForm" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3 id="debtorFormTitle">Registrar Persona / Entidad</h3>
+        <button class="close-btn" data-close="modalDebtorForm" aria-label="Cerrar">&times;</button>
+      </div>
+      <form id="debtorForm" class="modal-body">
+        <input type="hidden" id="editDebtorId" />
+        <div class="form-grid">
+          <div class="field">
+            <label for="editDebtorType">Tipo</label>
+            <select id="editDebtorType">
+              <option value="persona">Persona</option>
+              <option value="entidad">Entidad / Empresa</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="editDebtorDni">DNI / RUC *</label>
+            <input id="editDebtorDni" type="text" inputmode="numeric" required placeholder="Ej. 71234567" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="editDebtorName">Nombres y Apellidos / Razón Social *</label>
+          <input id="editDebtorName" type="text" required placeholder="Nombre completo o entidad" />
+        </div>
+        <div class="field">
+          <label for="editDebtorPhone">Número de teléfono / WhatsApp *</label>
+          <input id="editDebtorPhone" type="tel" inputmode="tel" required placeholder="Ej. 987654321" />
+        </div>
+        <div class="field">
+          <label for="editDebtorAddress">Dirección *</label>
+          <input id="editDebtorAddress" type="text" required placeholder="Dirección completa" />
+        </div>
+        <div class="field">
+          <label for="editDebtorNotes">Referencia / Notas</label>
+          <textarea id="editDebtorNotes" rows="2" placeholder="Referencias adicionales..."></textarea>
+        </div>
+        <div class="field">
+          <label for="editDebtorAttachment">Adjuntar foto de DNI o documento (opcional)</label>
+          <input id="editDebtorAttachment" type="file" accept="image/*,.pdf" />
+          <div id="editDebtorAttachmentPreview" class="attachment-preview hidden"></div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary" data-close="modalDebtorForm">Cancelar</button>
+          <button type="submit" class="btn-primary">Guardar Datos</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: DETALLE DE DEUDA Y CUOTAS -->
+  <div id="modalDebtDetail" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3 id="detailDebtTitle">Detalle de Deuda</h3>
+        <button class="close-btn" data-close="modalDebtDetail" aria-label="Cerrar">&times;</button>
+      </div>
+      <div id="detailDebtBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: DETALLE DE PERSONA / ENTIDAD -->
+  <div id="modalDebtorDetail" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3 id="detailDebtorTitle">Perfil de Deudor</h3>
+        <button class="close-btn" data-close="modalDebtorDetail" aria-label="Cerrar">&times;</button>
+      </div>
+      <div id="detailDebtorBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: AJUSTES Y RESPALDOS -->
+  <div id="modalSettings" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3>Ajustes y Respaldo</h3>
+        <button class="close-btn" data-close="modalSettings" aria-label="Cerrar">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="field">
+          <label for="settingCurrency">Moneda</label>
+          <select id="settingCurrency">
+            <option value="S/|PEN">Soles (S/ - PEN)</option>
+            <option value="$|USD">Dólares ($ - USD)</option>
+            <option value="$|MXN">Pesos MX ($ - MXN)</option>
+            <option value="$|COP">Pesos CO ($ - COP)</option>
+            <option value="$|ARS">Pesos AR ($ - ARS)</option>
+            <option value="Bs|BOB">Bolivianos (Bs - BOB)</option>
+            <option value="€|EUR">Euros (€ - EUR)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="settingDefaultRate">Porcentaje por defecto (%)</label>
+          <input id="settingDefaultRate" type="number" inputmode="decimal" min="0" step="0.5" value="20" />
+        </div>
+        <button id="btnSaveSettings" class="btn-primary full-width">Guardar Preferencias</button>
+
+        <hr class="divider" />
+        <div class="form-section-title">Copia de Seguridad y Exportación</div>
+        <div class="stack-buttons">
+          <button id="btnExportCSV" class="btn-secondary full-width">📊 Exportar Reporte a Excel (CSV)</button>
+          <button id="btnExportJSON" class="btn-secondary full-width">💾 Descargar Respaldo Completo (JSON)</button>
+          <label class="btn-secondary full-width file-btn">
+            📥 Restaurar Respaldo (JSON)
+            <input id="inputImportJSON" type="file" accept=".json,application/json" hidden />
+          </label>
+          <button id="btnLoadDemo" class="btn-ghost full-width">✨ Cargar datos de demostración</button>
+          <button id="btnClearAll" class="btn-danger full-width">🗑️ Borrar todos los datos</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="./calc.js"></script>
+  <script src="./storage.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
